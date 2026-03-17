@@ -32,14 +32,12 @@ export default function Home() {
               </NextLink>
             </ChakraLink>
             <ChakraLink asChild>
-              <NextLink href="#servicos">
-                Serviços
-              </NextLink>
+              <a href='#servicos'>Serviços</a>
             </ChakraLink>
             <ChakraLink asChild>
-              <NextLink href="/agendar">
+              <a href='/agendar'>
                 Agendar
-              </NextLink>
+              </a>
             </ChakraLink>
 
             <ColorModeButton />
@@ -91,9 +89,11 @@ export default function Home() {
             </Text>
 
             <HStack gap={4}>
-              <Button rounded="lg" colorPalette="yellow">
-                <LuClock />
-                Agendar Agora
+              <Button rounded="lg" colorPalette="yellow" asChild>
+                <a href="/agendar">
+                  <LuClock />
+                  Agendar Agora
+                </a>
               </Button>
 
               <Button rounded="lg">
@@ -105,7 +105,7 @@ export default function Home() {
           </VStack>
         </VStack>
 
-        <VStack as="section" py={24} gap={16}>
+        <VStack id='servicos' as="section" py={24} gap={16}>
           <VStack gap={4}>
             <Heading as="h2" fontSize="4xl" fontWeight="bold">Nossos Serviços</Heading>
             <Text maxW="xl" fontSize="lg" textAlign="center">Oferecemos os melhores serviços de estética automotiva para manter seu veiculo impecavel</Text>
@@ -143,8 +143,10 @@ export default function Home() {
           </HStack>
 
           <Button colorPalette="yellow" rounded="lg">
-            Agendar serviço
-            <LuArrowRight />
+            <a href="/agendar">
+              Agendar serviço
+              <LuArrowRight />
+            </a>
           </Button>
 
         </VStack>

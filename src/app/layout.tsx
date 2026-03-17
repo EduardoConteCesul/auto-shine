@@ -1,9 +1,14 @@
 import { Provider } from "@/components/ui/provider";
 
-export default function RootLayout( props: { children: React.ReactNode }) {
-  const { children } = props
+import "../styles/globals.css";
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html suppressHydrationWarning>
+    <html lang="pt-BR" suppressHydrationWarning>
       <body>
         <Provider>{children}</Provider>
       </body>
