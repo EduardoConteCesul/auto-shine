@@ -11,43 +11,6 @@ import heroCar from "../../public/assets/hero-car.jpeg";
 export default function Home() {
   return (
     <>
-      <HStack as="header" position="fixed" left={0} right={0} top={0} zIndex={50} bg="blackAlpha.800">
-        <HStack as="nav" w="full" alignItems="center" justify="space-between" px={6} py={4}>
-
-          <ChakraLink colorPalette="yellow" alignItems="center" gap={2} asChild>
-            <NextLink href="/">
-
-              <Icon w={7} h={7}>
-                <LuCar />
-              </Icon>
-
-              <Text fontSize="xl" fontWeight="bold" >Auto Shine</Text>
-            </NextLink>
-          </ChakraLink>
-
-          <HStack justify="center" gap={8}>
-            <ChakraLink asChild>
-              <NextLink href="/">
-                Inicio
-              </NextLink>
-            </ChakraLink>
-            <ChakraLink asChild>
-              <a href='#servicos'>Serviços</a>
-            </ChakraLink>
-            <ChakraLink asChild>
-              <a href='/agendar'>
-                Agendar
-              </a>
-            </ChakraLink>
-
-            <ColorModeButton />
-
-            <Button variant="outline" rounded="lg">Acessar</Button>
-
-          </HStack>
-        </HStack>
-      </HStack>
-
       <VStack as="main" gap={0}>
 
         <VStack as="section" position="relative" w="100vw" h="100vh" align="start" justify="center" bgColor="blackAlpha.200">
@@ -96,9 +59,11 @@ export default function Home() {
                 </a>
               </Button>
 
-              <Button rounded="lg">
-                Ver Serviços
-                <LuArrowRight />
+              <Button rounded="lg" asChild>
+                <a href="#servicos">
+                  Ver Serviços
+                  <LuArrowRight />
+                </a>
               </Button>
             </HStack>
 
@@ -142,7 +107,7 @@ export default function Home() {
 
           </HStack>
 
-          <Button colorPalette="yellow" rounded="lg">
+          <Button colorPalette="yellow" rounded="lg" asChild>
             <a href="/agendar">
               Agendar serviço
               <LuArrowRight />
@@ -151,20 +116,6 @@ export default function Home() {
 
         </VStack>
 
-        <VStack as="footer">
-          <ChakraLink colorPalette="yellow" alignItems="center" gap={2} asChild>
-            <NextLink href="/">
-
-              <Icon w={7} h={7}>
-                <LuCar />
-              </Icon>
-
-              <Text fontSize="xl" fontWeight="bold" >Auto Shine</Text>
-            </NextLink>
-          </ChakraLink>
-
-          <Text fontSize="sm">© 2026 AutoShine Estética Automotiva. Todos os direitos reservados.</Text>
-        </VStack>
       </VStack>
     </>
   );
