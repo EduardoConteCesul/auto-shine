@@ -1,6 +1,6 @@
 "use client"
 
-import { Button, ButtonGroup, Heading, Separator, Steps, Text, useSteps, VStack } from "@chakra-ui/react";
+import { Button, ButtonGroup, Heading, Separator, HStack, Steps, Text, useSteps, VStack } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { LuArrowLeft } from "react-icons/lu";
 
@@ -23,7 +23,7 @@ export default function Agendar() {
 
   return (
     <VStack as="main" gap={0}>
-      <VStack as="section" w="100vw" w="100%" maxW={1440} align="start" pt={28} pb={16} px={6}>
+      <VStack as="section" w="100vw" width="100%" maxW={1440} align="start" pt={28} pb={16} px={6}>
         <Button onClick={handleGoToPrevStep} variant="ghost" rounded="lg" mb={6} >
           <LuArrowLeft />
           {steps.hasPrevStep ? "Voltar" : "Inicio"}
@@ -42,21 +42,21 @@ export default function Agendar() {
               </Steps.Item>
             ))}
           </Steps.List>
+          
           {items.map((step, index) => (
             <Steps.Content key={index} index={index}>
               {step.description}
             </Steps.Content>
           ))}
+
           <Steps.CompletedContent>All steps are complete!</Steps.CompletedContent>
 
-          <ButtonGroup size="sm" variant="outline">
-            <Steps.PrevTrigger asChild>
-              <Button>Prev</Button>
-            </Steps.PrevTrigger>
-            <Steps.NextTrigger asChild>
-              <Button>Next</Button>
-            </Steps.NextTrigger>
-          </ButtonGroup>
+          <HStack w="100%" justify="end">
+          <Steps.NextTrigger asChild>
+            <Button size="lg" rounded="lg" colorPalette="yellow">Continuar</Button>
+          </Steps.NextTrigger>
+          </HStack>
+
         </Steps.RootProvider>
       </VStack>
     </VStack>
